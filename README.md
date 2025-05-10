@@ -6,7 +6,7 @@ This project processes brain MRI studies, extracting DICOM data, converting to N
 
 ---
 
-## Pipeline Flow (Simple)
+## Pipeline Flow
 
 ```mermaid
 flowchart TD
@@ -23,6 +23,21 @@ flowchart TD
     G -- No --> I{ZIP in input_scans?}
     I -- Yes --> J[Extract ZIP, process DICOM, ...]
     I -- No --> K[Error: No data found]
+```
+
+---
+
+## Percentile Calculation Flow
+
+```mermaid
+flowchart TD
+    A[Get subject's brain structure volumes] --> B[Get subject's age and gender]
+    B --> C[Find matching age/gender group in DB]
+    C --> D[Fetch population volumes for group]
+    D --> E[For each structure:]
+    E --> F[Calculate percentile: compare subject's value to population]
+    F --> G[Store percentiles in DB]
+    G --> H[Return percentiles]
 ```
 
 ---
